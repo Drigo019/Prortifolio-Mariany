@@ -21,66 +21,89 @@
     </table>
     <div>
         <div>
-            
             <main class="conteudo">
                 <section class="galeria">
-                    <p align="center" style="font-size: 20px; margin-bottom: 20px;">
+                    <p class="titulo_galeria" align="center">
                         Momentos especiais transformados em lembranças!
                     </p>
-                    
-                    <div class="layout_galeria">
-
-                        <!-- Foto fixa à esquerda -->
-                        <div class="foto fundo">
-                            <img src="foto3.jpeg" alt="Foto de fundo" >
-                        </div>
-
-                        <!-- Fotos carregadas automaticamente da pasta -->
-                        <div class="galeria_fotos">
+                    <table class="tabela_galeria">
+                        <tbody>
+                            <tr>
+                                <!-- Foto grande: ocupa duas linhas -->
+                                <td class="celula_foto_grande" rowspan="2">
+                                    <img src="foto3.jpeg" alt="Foto de destaque">
+                                </td>
+                                <?php
+                                $pasta = __DIR__ . '/fotos/';
+                                $extensoes = ['jpg', 'jpeg', 'png', 'webp'];
+                                $fotos = [];
+                                if (is_dir($pasta)) {
+                                    foreach (scandir($pasta) as $arquivo) {
+                                        $extensao = strtolower(
+                                            pathinfo($arquivo, PATHINFO_EXTENSION)
+                                        );
+                                        if (
+                                            in_array($extensao, $extensoes, true) &&
+                                            is_file($pasta . $arquivo)
+                                        ) {
+                                            $fotos[] = $arquivo;
+                                        }
+                                    }
+                                }
+                                // Primeiras 3 fotos na primeira linha
+                                $primeiras = array_slice($fotos, 0, 3);
+                                foreach ($primeiras as $arquivo) {
+                                    $url = 'fotos/' . rawurlencode($arquivo);
+                                    echo '<td class="celula_foto">';
+                                    echo '<img src="' .
+                                        htmlspecialchars($url, ENT_QUOTES, 'UTF-8') .
+                                        '" alt="Foto do portfólio" loading="lazy">';
+                                    echo '</td>';
+                                }
+                                // Completa a primeira linha se houver menos de 3 fotos
+                                for ($i = count($primeiras); $i < 3; $i++) {
+                                    echo '<td class="celula_vazia"></td>';
+                                }
+                                ?>
+                            </tr>
+                            <tr>
+                                <?php
+                                // Próximas 3 fotos na segunda linha
+                                $segundas = array_slice($fotos, 3, 3);
+                                foreach ($segundas as $arquivo) {
+                                    $url = 'fotos/' . rawurlencode($arquivo);
+                                    echo '<td class="celula_foto">';
+                                    echo '<img src="' .
+                                        htmlspecialchars($url, ENT_QUOTES, 'UTF-8') .
+                                        '" alt="Foto do portfólio" loading="lazy">';
+                                    echo '</td>';
+                                }
+                                for ($i = count($segundas); $i < 3; $i++) {
+                                    echo '<td class="celula_vazia"></td>';
+                                }
+                                ?>
+                            </tr>
                             <?php
-                            $pasta = __DIR__ . '/fotos/';
-                            $extensoes = ['jpg', 'jpeg', 'png', 'webp'];
-
-                            if (is_dir($pasta)) {
-                                $arquivos = scandir($pasta);
-                                $quantidade = 0;
-
-                                foreach ($arquivos as $arquivo) {
-                                    if ($arquivo === '.' || $arquivo === '..') {
-                                        continue;
-                                    }
-
-                                    $extensao = strtolower(
-                                        pathinfo($arquivo, PATHINFO_EXTENSION)
-                                    );
-
-                                    if (
-                                        in_array($extensao, $extensoes, true) &&
-                                        is_file($pasta . $arquivo)
-                                    ) {
-                                        $url = 'fotos/' . rawurlencode($arquivo);
-
-                                        echo '<div class="foto">';
-                                        echo '<img src="' .
-                                            htmlspecialchars($url, ENT_QUOTES, 'UTF-8') .
-                                            '" alt="Fotografia do portfólio" loading="lazy">';
-                                        echo '</div>';
-
-                                        $quantidade++;
-                                    }
+                            // Demais fotos: quatro por linha, abaixo das primeiras
+                            $restantes = array_slice($fotos, 6);
+                            foreach (array_chunk($restantes, 4) as $linha) {
+                                echo '<tr>';
+                                foreach ($linha as $arquivo) {
+                                    $url = 'fotos/' . rawurlencode($arquivo);
+                                    echo '<td class="celula_foto">';
+                                    echo '<img src="' .
+                                        htmlspecialchars($url, ENT_QUOTES, 'UTF-8') .
+                                        '" alt="Foto do portfólio" loading="lazy">';
+                                    echo '</td>';
                                 }
-
-                                if ($quantidade === 0) {
-                                    echo '<p>Nenhuma foto encontrada na pasta.</p>';
-                                }
-                            } else {
-                                echo '<p>A pasta de fotos não foi encontrada.</p>';
+                                echo '</tr>';
                             }
                             ?>
-                        </div>
-
-                    </div>
-
+                        </tbody>
+                    </table>
+                    <?php if (empty($fotos)): ?>
+                        <p>Nenhuma foto encontrada na pasta fotos.</p>
+                    <?php endif; ?>
                 </section>
             </main>
         </div>
