@@ -154,33 +154,9 @@ main {
 }
 
 
-/* Célula da foto grande: ocupa duas linhas */
-.tabela_galeria .celula_foto_grande {
-    padding: 0;
-    border: 1px solid #333;
-    border-radius: 8px;
-    overflow: hidden;
-    vertical-align: top;
-    line-height: 0;
-}
-
-/* Foto grande */
-.tabela_galeria .celula_foto_grande img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 300px;
-    object-fit: cover;
-    object-position: center;
-    margin: 0;
-}
-
-
-
 /* =========================================
    CELULAR
 ========================================= */
-
 @media (max-width: 700px) {
     .tabela_galeria {
         width: 100%;
