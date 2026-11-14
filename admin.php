@@ -11,16 +11,14 @@ require 'conexao.php';
 </head>
 <body>
     <div align="center" style=" display: flex; min-height: 100vh; width: 100%;" > 
-        <div align="left" style="border: 1px solid; min-height: 100vh; width: 70%">
-            <div>
-                <h2 align="center">Bem Vinda ao painel administrativo, Mariany Cristina!</h2>
+        <div align="left" style="border: 1px solid; min-height: 100vh; width: 100%">
+            <div align="center">
+                <h2 >Bem Vinda ao painel administrativo, Mariany Cristina!</h2>
                 <p>
                     <button onclick="popupNovaFoto()">Nova Foto</button>
                 </p>
             </div>
-        </div>
-        <div align="center" style="border: 1px solid; min-height: 100vh; width: 30%">
-            <h1>Fotos:</h1>
+            <h1 align="center">Fotos:</h1>
             <?php
                 $sql = "SELECT * FROM fotos ORDER BY id DESC";
                 $resultado = mysqli_query($conexao, $sql);
@@ -28,10 +26,10 @@ require 'conexao.php';
                 while ($foto = mysqli_fetch_assoc($resultado)) {
                 ?>
 
-                    <div style="border: 1px solid; padding: 10px; margin: 10px;">
+                    <div style="border: 1px solid; border-radius: 20px; padding: 5px; margin: 10px; width: 300px; display: inline-block; vertical-align: top; text-align: center;">
 
                         <img src="fotos/<?php echo htmlspecialchars($foto['imagem']); ?>"
-                            width="150">
+                            width="150px" height="150px" style="object-fit: cover; border-radius: 10px;"> 
 
                         <h3>
                             <?php echo htmlspecialchars($foto['nome']); ?>
@@ -41,6 +39,10 @@ require 'conexao.php';
                             <?php echo htmlspecialchars($foto['descricao']); ?>
                         </p>
 
+                        <form action="excluir_foto.php" method="post">
+                            <input type="hidden" name="id" value="<?php echo $foto['id']; ?>">
+                            <button type="submit">Excluir</button>
+                        </form>
                     </div>
 
                 <?php
@@ -56,8 +58,10 @@ require 'conexao.php';
             <form action="cadastrar_foto.php" method="post" enctype="multipart/form-data">
                 <table>
                     <tr>
-                        <td colspan="2">
-                            <input type="file" name="foto" accept="image/*" required>
+                        <td colspan="2" align="center">
+                            <img id="previewFoto" src="" style="display:none; width:200px; height:200px; object-fit:cover; border-radius:10px; margin-bottom:10px;">
+                            <br>
+                            <input type="file" name="foto" id="foto" accept="image/*" onchange="mostrarFoto()" required>
                         </td>
                     </tr>
                     <tr>
@@ -95,4 +99,16 @@ require 'conexao.php';
     function fecharPopupNovaFoto() {
         document.getElementById("novaFoto").style.display = "none";
     }
+    function mostrarFoto() {
+    const arquivo = document.getElementById("foto").files[0];
+    const preview = document.getElementById("previewFoto");
+
+    if (arquivo) {
+        preview.src = URL.createObjectURL(arquivo);
+        preview.style.display = "block";
+    } else {
+        preview.src = "";
+        preview.style.display = "none";
+    }
+}
 </script>
