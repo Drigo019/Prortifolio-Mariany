@@ -27,6 +27,13 @@
                         Momentos especiais transformados em lembranças!
                     </p>               
                     <table class="tabela_galeria">
+                        <div id="imagemAmpliada" class="modal_imagem" onclick="fecharImagem()">
+
+                            <span class="fecharImagem">&times;</span>
+
+                            <img id="imagemGrande" onclick="event.stopPropagation()">
+
+                        </div>
                         <tbody>
                             <?php
                             $pasta = __DIR__ . '/fotos/';
@@ -61,8 +68,9 @@
 
                                     echo '<td class="celula_foto">';
                                     echo '<img src="' .
-                                        htmlspecialchars($url, ENT_QUOTES, 'UTF-8') .
-                                        '" alt="Foto do portfólio" loading="lazy">';
+                                    htmlspecialchars($url, ENT_QUOTES, 'UTF-8') .
+                                    '" alt="Foto do portfólio" loading="lazy"
+                                    onclick="ampliarImagem(this)">';
                                     echo '</td>';
                                 }
 
@@ -101,5 +109,10 @@
             </p>
         </div>
     </footer>
+    <div id="imagemAmpliada" class="modal_imagem" onclick="fecharImagem()">
+        <span class="fecharImagem">&times;</span>
+        <img id="imagemGrande" onclick="event.stopPropagation()">
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>

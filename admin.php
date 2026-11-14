@@ -54,8 +54,7 @@ if (
 
                     <div style="border: 1px solid; border-radius: 20px; padding: 5px; margin: 10px; width: 300px; display: inline-block; vertical-align: top; text-align: center;">
 
-                        <img src="fotos/<?php echo htmlspecialchars($foto['imagem']); ?>"
-                            width="150px" height="150px" style="object-fit: cover; border-radius: 10px;"> 
+                        <img src="fotos/<?php echo htmlspecialchars($foto['imagem']); ?>" width="150px" height="150px" style="object-fit: cover; border-radius: 10px; cursor: pointer;" onclick="ampliarImagem(this)">
 
                         <h3>
                             <?php echo htmlspecialchars($foto['nome']); ?>
@@ -116,6 +115,12 @@ if (
             <br>
         </div>
     </div>
+    <!-- POPUP IMAGEM AMPLIADA -->
+    <div id="imagemAmpliada" class="modal_imagem" onclick="fecharImagem()">
+        <span class="fecharImagem">&times;</span>
+        <img id="imagemGrande" onclick="event.stopPropagation()">
+    </div>
+    <script src="script.js"></script>
 </body>
 </html>
 <script>
