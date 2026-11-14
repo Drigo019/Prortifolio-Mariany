@@ -1,5 +1,28 @@
 <?php
 require 'conexao.php';
+
+ini_set('session.use_strict_mode', '1');
+
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/',
+    'secure' => isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    'httponly' => true,
+    'samesite' => 'Strict'
+]);
+
+session_start();
+
+if (
+    !isset($_SESSION['admin_logado']) ||
+    $_SESSION['admin_logado'] !== true
+) {
+
+    header("Location: verificacao_admin.php");
+    exit;
+
+}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -16,6 +39,9 @@ require 'conexao.php';
                 <h2 >Bem Vinda ao painel administrativo, Mariany Cristina!</h2>
                 <p>
                     <button onclick="popupNovaFoto()">Nova Foto</button>
+                    <a href="sair_admin.php">
+                        <button>Sair</button>
+                    </a>
                 </p>
             </div>
             <h1 align="center">Fotos:</h1>
