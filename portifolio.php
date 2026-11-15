@@ -7,18 +7,15 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <table border="1" style="width: 100%; height: 100%; margin-bottom: 20px; background-color: #f2f2f2;">
-        <tr style="font-size: 24px; font-weight: bold; ">
-            <td align="left" style="border: 0; width: 20px; margin-right: 10px;"> 
-                <button onclick="window.location.href='inicio.html'" style="font-size: 16px; cursor: pointer;">Perfil</button>
-            </td>
-            <td align="center" style="border: 0;">
-                <div>
-                    Mariany Cristina
-                </div>
-            </td>
-        </tr>
-    </table>
+    <header class="cabecalho_galeria">
+
+        <button type="button" onclick="window.location.href='inicio.html'">
+            Perfil
+        </button>
+
+        <h2>Mariany Cristina</h2>
+
+    </header>
     <div>
         <div>
             <main class="conteudo">

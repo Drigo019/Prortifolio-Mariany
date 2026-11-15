@@ -1,12 +1,17 @@
 
-/* =====================================================
-   ESTRUTURA DA PÁGINA
-===================================================== */
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
 
 html {
     min-height: 100%;
     margin: 0;
     background-color: #d4d4d4;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -17,21 +22,35 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* O conteúdo ocupa o espaço disponível */
 main {
     flex: 1;
+    width: 100%;
 }
 
-/* =====================================================
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================================
    CARTÃO PRINCIPAL DO PERFIL
-===================================================== */
+========================================= */
 
 .perfil {
-    width: 30%;
-    max-width: 850px;
-    margin: 10px auto 20px;
+    width: min(90%, 850px);
+    margin: 30px auto;
     padding: 40px;
-    box-sizing: border-box;
 
     background: #ffffff;
     border-radius: 18px;
@@ -43,7 +62,6 @@ main {
     overflow: hidden;
 }
 
-/* Faixa decorativa superior */
 .perfil::before {
     content: "";
     display: block;
@@ -55,7 +73,6 @@ main {
     background: #bebebe;
 }
 
-/* Foto de perfil */
 .foto_perfil {
     width: 145px;
     height: 145px;
@@ -76,14 +93,11 @@ main {
     transform: scale(1.05);
 }
 
-/* Tabela do perfil */
 .tabela_perfil {
     width: 100%;
     border-collapse: collapse;
-    height: 100%;
 }
 
-/* Caixas de dados */
 .container_dados {
     padding: 5px;
     background-color: #ffffff;
@@ -94,10 +108,9 @@ main {
     border: 2px solid #4d4d4d63;
 }
 
-/* Botão das fotos */
 .botao_fotos {
     display: inline-block;
-    padding: 5px 10px;
+    padding: 10px 20px;
     background-color: #bebebe;
     color: #000000;
     text-decoration: none;
@@ -112,72 +125,290 @@ main {
     color: #ffffff;
 }
 
+/* =========================================
+   CABEÇALHO DA GALERIA
+========================================= */
+
+.cabecalho_galeria {
+    width: 100%;
+    min-height: 65px;
+    padding: 10px 20px;
+    background-color: #f2f2f2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.cabecalho_galeria h2 {
+    margin: 0;
+    text-align: center;
+    font-size: 24px;
+}
+
+.cabecalho_galeria button {
+    position: absolute;
+    left: 20px;
+    padding: 8px 14px;
+}
 
 /* =========================================
    GALERIA DE FOTOS
 ========================================= */
 
-/* Tabela da galeria */
+.titulo_galeria {
+    font-size: 22px;
+    padding: 10px;
+    text-align: center;
+}
+
 .tabela_galeria {
     width: 95%;
     max-width: 1400px;
     margin: 0 auto 40px;
 
     border-collapse: separate;
-    border-spacing: 5px;
-    table-layout: auto;
+    border-spacing: 8px;
+    table-layout: fixed;
 }
 
-/* Células sem bordas ou preenchimento */
 .tabela_galeria td {
     padding: 0;
     border: none;
     vertical-align: top;
+    width: 25%;
 }
 
-/* Container das fotos pequenas */
 .tabela_galeria .celula_foto {
     padding: 0;
     border: 2px solid #000;
     border-radius: 20px;
     overflow: hidden;
-    width: auto;
 }
 
-/* Imagens pequenas: definem o tamanho do container */
 .tabela_galeria .celula_foto img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 230px;
     margin: 0;
-    object-fit: contain;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.3s ease;
 }
 
+.tabela_galeria .celula_foto img:hover {
+    transform: scale(1.04);
+}
 
 /* =========================================
-   CELULAR
+   PAINEL ADMINISTRATIVO
 ========================================= */
-@media (max-width: 700px) {
-    .tabela_galeria {
-        width: 100%;
-    }
 
-    .tabela_galeria td {
-        padding: 1px;
-    }
-
-    .celula_foto_grande img {
-        height: 285px;
-    }
-
-    .celula_foto img {
-        height: 110px;
-    }
+.painel_admin {
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
 }
 
-/* =====================================================
+.topo_admin {
+    width: 100%;
+    text-align: center;
+    padding: 20px 10px;
+}
+
+.topo_admin h2 {
+    font-size: 25px;
+    margin: 10px 0 20px;
+}
+
+.botoes_admin {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.botoes_admin button {
+    padding: 10px 20px;
+    border: 1px solid #222;
+    border-radius: 10px;
+    background-color: #bebebe;
+    transition: 0.3s;
+}
+
+.botoes_admin button:hover {
+    background-color: #000;
+    color: white;
+}
+
+.titulo_admin {
+    text-align: center;
+    font-size: 27px;
+    margin: 20px 0;
+}
+
+.lista_fotos_admin {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.card_foto_admin {
+    border: 1px solid #777;
+    border-radius: 20px;
+    padding: 12px;
+    background-color: white;
+    text-align: center;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.card_foto_admin img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.card_foto_admin h3 {
+    overflow-wrap: anywhere;
+}
+
+.card_foto_admin p {
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.card_foto_admin button {
+    padding: 9px 20px;
+    border: 1px solid #222;
+    border-radius: 8px;
+    background-color: #bebebe;
+}
+
+/* =========================================
+   FORMULÁRIOS
+========================================= */
+
+.formulario {
+    width: 100%;
+}
+
+.formulario table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.formulario td {
+    padding: 7px;
+}
+
+.formulario input:not([type="file"]),
+.formulario textarea,
+.formulario select {
+    width: 100%;
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+}
+
+.formulario textarea {
+    resize: vertical;
+}
+
+.formulario input[type="file"] {
+    max-width: 100%;
+}
+
+/* =========================================
+   POPUPS
+========================================= */
+
+.modal_fundo {
+    display: none;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.65);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    overflow-y: auto;
+}
+
+.modal {
+    background: white;
+    width: 450px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.4);
+    position: relative;
+}
+
+.modal h2 {
+    margin-top: 10px;
+    padding-right: 25px;
+}
+
+.btn_fechar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #bebebe;
+    border: 1px solid #222222d0;
+    border-radius: 10px;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 3px 10px;
+}
+
+/* =========================================
+   IMAGEM AMPLIADA
+========================================= */
+
+.modal_imagem {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 55px 15px 20px;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal_imagem img {
+    max-width: 90%;
+    max-height: 85%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.fecharImagem {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    color: white;
+    font-size: 45px;
+    cursor: pointer;
+}
+
+/* =========================================
    RODAPÉ
-===================================================== */
+========================================= */
 
 .rodape {
     width: 100%;
@@ -185,11 +416,9 @@ main {
     color: #ffffff;
     margin-top: auto;
     padding-top: 40px;
-    box-sizing: border-box;
     flex-shrink: 0;
 }
 
-/* Área com as informações */
 .rodape_container {
     width: 90%;
     max-width: 1200px;
@@ -200,10 +429,8 @@ main {
     gap: 30px;
 
     padding-bottom: 35px;
-    box-sizing: border-box;
 }
 
-/* Cada coluna */
 .rodape_coluna h3 {
     margin-top: 0;
     margin-bottom: 15px;
@@ -216,15 +443,14 @@ main {
     font-size: 14px;
     line-height: 1.6;
     color: #dddddd;
+    overflow-wrap: anywhere;
 }
 
-/* Parte inferior do rodapé */
 .rodape_inferior {
     width: 100%;
     border-top: 1px solid #333333;
     text-align: center;
-    padding: 18px 0;
-    box-sizing: border-box;
+    padding: 18px 10px;
 }
 
 .rodape_inferior p {
@@ -233,65 +459,140 @@ main {
     color: #ffffff;
 }
 
-/* =====================================================
-   RESPONSIVIDADE: TABLETS
-===================================================== */
+/* =========================================
+   TABLETS
+========================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
 
     .perfil {
-        width: 70%;
-        padding: 30px;
+        width: 65%;
+    }
+
+    .tabela_galeria {
+        width: 98%;
+    }
+
+    .tabela_galeria .celula_foto img {
+        height: 190px;
     }
 
     .rodape_container {
-        width: 85%;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 25px;
     }
+
+    .lista_fotos_admin {
+        grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    }
 }
 
-/* =====================================================
-   RESPONSIVIDADE: CELULARES
-===================================================== */
+/* =========================================
+   CELULARES
+========================================= */
 
 @media (max-width: 700px) {
 
-    /* Foto grande fica acima das demais no celular */
-    .layout_galeria {
-        grid-template-columns: minmax(0, 1fr);
-        width: 92%;
-    }
-
-    .layout_galeria > .foto.fundo {
-        grid-column: 1;
-        grid-row: auto;
-        height: 300px;
-    }
-
-    .galeria_fotos {
-        grid-column: 1;
-        grid-row: auto;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: 150px;
-    }
-}
-
-/* =====================================================
-   RESPONSIVIDADE: CELULARES PEQUENOS
-===================================================== */
-
-@media (max-width: 500px) {
-
     .perfil {
         width: 90%;
-        padding: 25px 20px;
+        padding: 30px 20px;
+        margin: 20px auto;
     }
 
     .foto_perfil {
-        width: 120px;
-        height: 120px;
+        width: 125px;
+        height: 125px;
     }
+
+    .perfil h1 {
+        font-size: 25px;
+    }
+
+    .titulo_galeria {
+        font-size: 19px;
+    }
+
+    /* Galeria com duas colunas */
+
+    .tabela_galeria {
+        width: 98%;
+        border-spacing: 5px;
+    }
+
+    .tabela_galeria tbody {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .tabela_galeria tr {
+        display: contents;
+    }
+
+    .tabela_galeria td {
+        width: 100%;
+        display: block;
+    }
+
+    .tabela_galeria .celula_foto img {
+        height: 160px;
+    }
+
+    /* Cabeçalho */
+
+    .cabecalho_galeria {
+        padding: 65px 10px 15px;
+    }
+
+    .cabecalho_galeria button {
+        top: 12px;
+        left: 12px;
+    }
+
+    .cabecalho_galeria h2 {
+        font-size: 21px;
+    }
+
+    /* Painel administrativo */
+
+    .painel_admin {
+        padding: 12px;
+    }
+
+    .topo_admin h2 {
+        font-size: 21px;
+    }
+
+    .titulo_admin {
+        font-size: 23px;
+    }
+
+    .lista_fotos_admin {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card_foto_admin {
+        padding: 8px;
+    }
+
+    .card_foto_admin img {
+        height: 130px;
+    }
+
+    .card_foto_admin h3 {
+        font-size: 16px;
+    }
+
+    .card_foto_admin p {
+        font-size: 13px;
+    }
+
+    .card_foto_admin button {
+        max-width: 100%;
+    }
+
+    /* Rodapé */
 
     .rodape {
         margin-top: 30px;
@@ -299,10 +600,10 @@ main {
     }
 
     .rodape_container {
-        width: 85%;
+        width: 90%;
         grid-template-columns: 1fr;
         text-align: center;
-        gap: 25px;
+        gap: 20px;
     }
 
     .rodape_coluna h3 {
@@ -315,77 +616,46 @@ main {
 
     .rodape_inferior p {
         font-size: 12px;
-        padding: 0 15px;
-    }
-
-    .galeria_fotos {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-rows: 130px;
     }
 }
 
-/* ====================
-        POPUPs
-==================== */
-.modal_fundo {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.65);
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-}
-/* Janelinha */
-.modal {
-    background: white;
-    width: 400px;
-    max-width: 90%;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 5px 30px rgba(0,0,0,0.4);
-    position: relative;
-}
+/* =========================================
+   CELULARES PEQUENOS
+========================================= */
 
-.btn_fechar {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background-color: #bebebe;
-    border: 1px solid #222222d0;
-    border-radius: 10px;
-    font-size: 24px;
-    cursor: pointer;
-}
+@media (max-width: 400px) {
 
-.modal_imagem {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.9);
-    justify-content: center;
-    align-items: center;
-}
+    .perfil {
+        width: 94%;
+        padding: 25px 15px;
+    }
 
-.modal_imagem img {
-    max-width: 90%;
-    max-height: 85%;
-    object-fit: contain;
-    border-radius: 10px;
-}
+    .perfil h1 {
+        font-size: 22px;
+    }
 
-.fecharImagem {
-    position: absolute;
-    top: 15px;
-    right: 30px;
-    color: white;
-    font-size: 45px;
-    cursor: pointer;
+    .foto_perfil {
+        width: 110px;
+        height: 110px;
+    }
+
+    .lista_fotos_admin {
+        grid-template-columns: 1fr;
+    }
+
+    .card_foto_admin img {
+        height: 190px;
+    }
+
+    .tabela_galeria .celula_foto img {
+        height: 125px;
+    }
+
+    .modal {
+        padding: 20px 15px;
+    }
+
+    .formulario td {
+        padding: 4px;
+    }
 }

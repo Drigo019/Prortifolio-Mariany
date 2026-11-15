@@ -33,43 +33,47 @@ if (
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div align="center" style=" display: flex; min-height: 100vh; width: 100%;" > 
-        <div align="left" style="border: 1px solid; min-height: 100vh; width: 100%">
-            <div align="center">
-                <h2 >Bem Vinda ao painel administrativo, Mariany Cristina!</h2>
-                <p>
-                    <button onclick="popupNovaFoto()">Nova Foto</button>
-                    <a href="sair_admin.php">
-                        <button>Sair</button>
-                    </a>
-                </p>
+    <div class="painel_admin">
+        <div class="topo_admin">
+            <h2>Bem-vinda ao painel administrativo, Mariany Cristina!</h2>
+            <div class="botoes_admin">
+                <button type="button" onclick="popupNovaFoto()">
+                    Nova Foto
+                </button>
+                <a href="sair_admin.php">
+                    <button type="button">Sair</button>
+                </a>
             </div>
-            <h1 align="center">Fotos:</h1>
+        </div>
+        <h1 class="titulo_admin">Fotos:</h1>
+        <div class="lista_fotos_admin">
             <?php
                 $sql = "SELECT * FROM fotos ORDER BY id DESC";
                 $resultado = mysqli_query($conexao, $sql);
 
                 while ($foto = mysqli_fetch_assoc($resultado)) {
                 ?>
+                    <div class="card_foto_admin">
 
-                    <div style="border: 1px solid; border-radius: 20px; padding: 5px; margin: 10px; width: 300px; display: inline-block; vertical-align: top; text-align: center;">
-
-                        <img src="fotos/<?php echo htmlspecialchars($foto['imagem']); ?>" width="150px" height="150px" style="object-fit: cover; border-radius: 10px; cursor: pointer;" onclick="ampliarImagem(this)">
+                        <img
+                            src="fotos/<?php echo htmlspecialchars($foto['imagem'], ENT_QUOTES, 'UTF-8'); ?>"
+                            alt="Foto do portfólio"
+                            onclick="ampliarImagem(this)"
+                        >
 
                         <h3>
                             <?php echo htmlspecialchars($foto['nome']); ?>
                         </h3>
-
                         <p>
                             <?php echo htmlspecialchars($foto['descricao']); ?>
                         </p>
-
-                        <form action="excluir_foto.php" method="post">
-                            <input type="hidden" name="id" value="<?php echo $foto['id']; ?>">
+                        <form action="excluir_foto.php" method="post"
+                            onsubmit="return confirm('Deseja realmente excluir esta foto?');">
+                            <input type="hidden" name="id"
+                                value="<?php echo (int)$foto['id']; ?>">
                             <button type="submit">Excluir</button>
                         </form>
                     </div>
-
                 <?php
                 }
                 ?>
@@ -102,7 +106,7 @@ if (
                             Descrição:
                         </td>
                         <td>
-                            <textarea name="descricao" rows="4" cols="40" required></textarea>
+                            <textarea name="descricao" rows="4" required></textarea>
                         </td>
                     </tr>
                     <tr>
