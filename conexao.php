@@ -1,15 +1,22 @@
+
 <?php
 
-$host = "localhost";
+$servidor = "localhost";
 $usuario = "root";
 $senha = "";
 $banco = "portifolio";
-$porta = 3306;
 
-$conexao = mysqli_connect($host, $usuario, $senha, $banco, $porta);
+$conexao = new mysqli(
+    $servidor,
+    $usuario,
+    $senha,
+    $banco
+);
 
-if (!$conexao) {
-    die("Erro na conexão com o banco: " . mysqli_connect_error());
+if ($conexao->connect_error) {
+    die("Erro na conexão com o banco de dados.");
 }
 
-mysqli_set_charset($conexao, "utf8mb4");
+$conexao->set_charset("utf8mb4");
+
+?>
