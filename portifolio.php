@@ -9,7 +9,7 @@
 <body>
     <header class="cabecalho_galeria">
 
-        <button type="button" onclick="window.location.href='inicio.html'">
+        <button type="button" onclick="window.location.href='index.html'">
             Perfil
         </button>
 

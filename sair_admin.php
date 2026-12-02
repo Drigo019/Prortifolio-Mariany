@@ -5,6 +5,6 @@ unset($_SESSION['admin_logado']);
 
 session_destroy();
 
-header("Location: inicio.html");
+header("Location: index.html");
 exit;
 ?>
