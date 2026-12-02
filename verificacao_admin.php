@@ -1,27 +1,47 @@
 <?php
 session_start();
+require_once "conexao.php";
 
 $erro = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $usuario = $_POST['usuario'] ?? '';
+    $usuario = $_POST['nome'] ?? '';
     $senha = $_POST['senha'] ?? '';
 
-    // Dados de acesso do administrador
-    $usuario_correto = "admin";
-    $senha_correta = "123456";
+    // Pesquisa o usuário no banco de dados
+    $sql = "SELECT * FROM usuario WHERE nome = ?";
 
-    if ($usuario === $usuario_correto && $senha === $senha_correta) {
+    $stmt = $conexao->prepare($sql);
+    $stmt->bind_param("s", $usuario);
+    $stmt->execute();
 
-        $_SESSION['admin_logado'] = true;
+    $resultado = $stmt->get_result();
 
-        header("Location: admin.php");
-        exit;
+    if ($resultado->num_rows > 0) {
+
+        $dados = $resultado->fetch_assoc();
+
+        // Verifica a senha
+        if (password_verify($senha, $dados['senha'])) {
+
+            $_SESSION['admin_logado'] = true;
+            $_SESSION['id_usuario'] = $dados['id'];
+
+            session_regenerate_id(true);
+
+            header("Location: admin.php");
+            exit;
+
+        } else {
+            $erro = "Nome ou senha incorretos!";
+        }
 
     } else {
         $erro = "Nome ou senha incorretos!";
     }
+
+    $stmt->close();
 }
 ?>
 
@@ -42,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <form method="POST">
 
             <p>
-                <input type="text" name="usuario"
+                <input type="text" name="nome"
                 placeholder="Nome de usuário" required>
             </p>
 
